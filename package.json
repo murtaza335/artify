@@ -1,8 +1,8 @@
 {
   "name": "artify",
-  "displayName": "Artify",
-  "description": "Color themes and live abstract artwork for VS Code, plus Artify Play: endless shard art, puzzles, paint and a shape studio, all saveable, to play with while you wait.",
-  "version": "0.13.0",
+  "displayName": "Artify – Art, Games & Themes for VS Code",
+  "description": "Turn AI waiting time into creative time. Generate art, solve puzzles, splash paint, and build designs in VS Code with two art-inspired themes.",
+  "version": "0.13.1",
   "publisher": "murtazabaig",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -22,18 +22,25 @@
     "vscode": "^1.80.0"
   },
   "categories": [
-    "Themes",
-    "Other"
+    "Other",
+    "Themes"
   ],
   "keywords": [
+    "art",
+    "games",
+    "generative art",
+    "puzzle",
+    "painting",
+    "shape studio",
+    "creative coding",
+    "vibe coding",
     "theme",
-    "color-theme",
-    "dark",
-    "light",
-    "abstract",
+    "light theme",
+    "dark theme",
+    "animation",
+    "mini games",
     "bauhaus",
-    "geometric",
-    "art"
+    "abstract art"
   ],
   "main": "./extension.js",
   "activationEvents": [

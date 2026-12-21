@@ -1,160 +1,127 @@
+<img src="https://raw.githubusercontent.com/murtaza335/artify/main/images/icon.png" alt="Artify logo" width="88">
+
 # Artify
 
-<img src="https://raw.githubusercontent.com/murtaza335/artify/main/images/icon.png" alt="Artify logo: a shard-cut A with a paint splash and loose shapes" width="128" align="right">
+## Your AI writes code. You make art.
 
-Two abstract-art color themes for VS Code, plus live shard artwork in the Explorer and **Artify Play**: endless generated art, puzzles, paint and a shape studio to play with while an agent or a long build is working.
+Artify is a creative playground inside VS Code. Generate endless artwork, solve geometric puzzles, splash paint, and build your own designs while your AI agent works.
 
-The palettes come from geometric tile posters and Bauhaus museum posters: teal, brick, ochre and cream on a maroon-ink ground, and sky blue, red and yellow on warm white.
+**[Install for VS Code](https://marketplace.visualstudio.com/items?itemName=murtazabaig.artify) · [Install from Open VSX](https://open-vsx.org/extension/artify/artify)**
 
-![Artify Play: pick a category and reform endless shard art](https://raw.githubusercontent.com/murtaza335/artify/main/images/play-reform.png)
+[![Open VSX version](https://img.shields.io/open-vsx/v/artify/artify)](https://open-vsx.org/extension/artify/artify)
+[![MIT license](https://img.shields.io/github/license/murtaza335/artify)](https://github.com/murtaza335/artify/blob/main/LICENSE)
 
-## Install
+![Artify demo showing how to open Play, watch shards reform, fit a puzzle piece, splash paint, build in Studio, and switch to Bauhaus Day](https://raw.githubusercontent.com/murtaza335/artify/main/images/artify-demo.gif)
 
-Install **Artify** from [Open VSX](https://open-vsx.org/extension/artify/artify), or search for "Artify" in the Extensions view of VSCodium, Cursor, Windsurf or any other editor that uses Open VSX.
+## Why Artify?
 
-## Themes
-
-| Theme | Type | Character |
-| --- | --- | --- |
-| Artify Tile Night | Dark | Maroon-ink editor, deep teal side bar, ochre status bar |
-| Artify Bauhaus Day | Light | Warm white editor, sky-blue side bar, navy activity bar, black grid lines |
-
-Pick one with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`).
-
-Every text color is checked against the surface it sits on, and each pair must reach WCAG AA (4.5:1). That covers syntax colors, line numbers, side bar and tab text, status bar items, the terminal's ANSI colors and the inactive icons on the activity bar. Both themes enable semantic highlighting, so classes, functions, parameters and constants are colored the same way across languages.
-
-## Artwork in the Explorer
-
-<img src="https://raw.githubusercontent.com/murtaza335/artify/main/images/explorer-reform.png" alt="The Artify view in the Explorer showing a constructivist poster with Reform, Replay and Play buttons" width="360" align="right">
-
-An **Artify** view sits in the Explorer. It starts as a vase broken into geometric shards and follows your light or dark theme.
-
-- **Reform:** press **Reform** (also in the view's title bar, or run **Artify: Reform**) and the shards fly apart and come back together as something new. Every press uses a fresh random seed, so the designs never run out.
-- **Replay:** plays the fly-in animation again for the design that is showing, without changing it (**Artify: Replay Animation**).
-- **Play:** opens Artify Play.
-- **Choose what appears:** set `artify.explorerShapes` to one category, to `mine` for only your own Studio designs, or to `all`.
-
-<br clear="right">
-
-Designs are dealt like a shuffled deck. Every shape in the chosen category comes up once before any comes round again, and a new round never starts with the shape you just saw. Seeds are never reused, so even the same shape looks different each time. The Explorer view and Artify Play share one deck, progress is saved between sessions, and **Artify: Start New Round** starts over.
+Waiting for Claude Code, OpenAI Codex, or GitHub Copilot to finish a task? Watching a build, test run, or deploy? Open Artify Play and make something in the time you have. Play opens on demand and works independently of your coding tools.
 
 ## Artify Play
 
-Click **Artify Play** in the status bar, or run **Artify: Play**. It never touches your editor, so whatever is running carries on.
+Click **Artify Play** in the status bar or run **Artify: Play** from the Command Palette.
 
 ### Reform
 
-Endless shard art. Pick a category, press **Reform** or Space, or turn on auto-reform. Save any design to your collection, or export it as SVG.
+Pick a category and watch scattered shards fly together into a fresh design. Press **Space** or enable auto-reform for a new composition every five seconds.
+
+![Reform mode with category choices and generated shard art](https://raw.githubusercontent.com/murtaza335/artify/main/images/play-reform.png)
 
 ### Puzzle
 
-![Puzzle: drag the shards back into place](https://raw.githubusercontent.com/murtaza335/artify/main/images/play-puzzle.png)
+Drag scattered shards back into place. Pieces snap into position when they get close. Turn on the faint guide for a hint, or use **Show answer** to see the whole design.
 
-The shards scatter and you drag them back where they belong. Pieces snap into place when they are close. A faint guide is optional, **Show answer** is there for keyboard users, and finished designs can be saved.
+![Puzzle mode with scattered geometric pieces and an optional guide](https://raw.githubusercontent.com/murtaza335/artify/main/images/play-puzzle.png)
 
 ### Splash
 
-![Splash: throw paint on a canvas](https://raw.githubusercontent.com/murtaza335/artify/main/images/play-splash.png)
+Drag to throw paint, hold still to pour a puddle, and watch the drips run. Use number keys to change colors and **C** to clear the canvas. Save your painting or export it as PNG.
 
-Throw paint on a canvas. Drag to splash, hold still to pour a puddle, and watch the drips run. Number keys pick a color and C clears the canvas. Save the painting to your collection, reopen it later, or export it as PNG.
+![Splash mode with paint swatches and a canvas covered in colorful splatters](https://raw.githubusercontent.com/murtaza335/artify/main/images/play-splash.png)
 
-### Studio
+### Shape Studio
 
-![Studio: build a design from shapes](https://raw.githubusercontent.com/murtaza335/artify/main/images/play-studio.png)
+Build a composition from shapes. Arrange, resize, rotate, and recolor them, then adjust the layers or background. Save your design to edit later or let it appear in future Reform rounds.
 
-Build your own design from a picker of shapes: circles, triangles, stars, arches, leaves, clouds, a sun, a house, a pine tree and more. Drag to move, use the round handles to resize and rotate, recolor from the theme palette, bring forward or send back, flip, duplicate, undo, and pick a background.
+![Studio mode with a shape picker, editing controls, and a custom composition](https://raw.githubusercontent.com/murtaza335/artify/main/images/play-studio.png)
 
-Saved designs appear in your list, can be exported as SVG, and **come up when you reform**, both in Play and in the Explorer. Colors are saved as palette positions, so your designs follow the light or dark theme.
+## Endless generative artwork
 
-Everything you save is kept in VS Code's global state, so it follows you between workspaces.
+Explore abstract art, original anime and cartoons, animals, nature, space, landscapes, geometry, art movements, and generative patterns. Artify deals forms like a shuffled deck, with a fresh seed for each composition.
 
-## What can appear
+![Nine Artify compositions spanning a color field, manga, a fox, a lily pond, a galaxy, mountains, geometry, Bauhaus, and a flow field](https://raw.githubusercontent.com/murtaza335/artify/main/images/artwork-gallery.png)
 
-Each category is available in Play and in `artify.explorerShapes`.
+[Browse the full artwork catalog](https://github.com/murtaza335/artify/blob/main/docs/ARTWORK.md).
 
-- **Faces:** abstract portraits in many styles: a cubist poster face, a Picasso-style double view, split faces over color planes, a Bauhaus stage figure, a Klee-style grid portrait, a minimal vector face, masks, a shard profile, four-panel pop art, a faceted collage, a one-line portrait, a Rubin vase, a sun and moon with faces, a robot, a mosaic face, twin profiles, a totem and a paper cut-out face.
-- **Animals:** cats, dogs, foxes, rabbits, penguins, whales, turtles, butterflies, songbirds, owls, gulls and fish, plus elephants, giraffes, octopuses, jellyfish, hummingbirds, flamingos, snails, bees, deer, peacocks, frogs and an origami crane.
-- **Nature:** flowers, sunflowers, tulips, bouquets, meadows, mushrooms, a fractal tree, a palm island, a lily pond, a leaf wreath and a seedling, plus cacti, bonsai, cherry blossom, lotus, ferns, succulents, pinecones, lavender fields, bamboo and a weeping willow.
-- **Space:** spiral galaxies, ringed planets, night skies, constellations, an eclipse, a solar system, an astronaut, a UFO, a satellite, rockets, a black hole, a comet, a nebula, moon phases, a space station, a meteor shower and a lunar lander.
-- **Scenery:** landscapes at day, dusk and night, deserts, beaches, autumn forests, coral reefs, canyons, waterfalls, mountains, waves and cities, plus rice terraces, icebergs, savannas, fjords, volcanoes, a cabin by a lake, windmills and a night city.
-- **Weather:** sunny days, rainstorms, thunderstorms, snowfall, rainbows, windy days, fog, tornadoes, sunset clouds, auroras, hurricanes, hail, rainy windows, heat waves, moonlit clouds, frosted windows, dust storms, sunshowers and monsoons.
-- **Objects:** chairs, tables set with teapots and flowers, a cozy room, a reading corner, a sofa, a bed, a desk with a laptop, a light bulb, a guitar, a hot air balloon, a camera, a front door, clocks, a bookshelf, plants, an umbrella, a house, a lighthouse, a bicycle, a sailboat, a piano, a typewriter, a record player, a kite, books, a coffee cup, a vintage car, a train, headphones and a watering can.
-- **Art:** an easel painting, a Mondrian-style grid, nested squares, Suprematist and Kandinsky-style compositions, a still life, vases and tile mosaics, plus pointillism, pop art, art deco, constructivism, Bauhaus posters, Matisse cut-outs, a great wave, Memphis patterns, op art, Kusama dots, Haring dancers, Klimt spirals, Delaunay discs, Arp blobs, a Calder mobile, Rothko fields, a Swiss grid, hard edge, a Roman mosaic and Riley stripes.
-- **Abstract:** abstract art in many interpretations, in many families.
-  - Pioneers: orphic prisms, rayonist rays, a vorticist vortex, floating prouns, counter-compositions, a lozenge grid, a suprematist cross, spirit spirals, futurist speed, a cubist collage, synchromies, purist still lifes, light rasters and a formal alphabet.
-  - Hard edge and minimal: protractor arcs, stripe mazes, uneven targets, colour panels, arcs from the corners, incomplete cubes, gravel, broken cubes, box stacks, diagonal mazes, stitch patterns, twisted squares and sliced discs.
-  - Generative: flow fields, circle packing, quadtrees, ridgelines, contours, Hilbert and dragon curves, cellular automata, the game of life, harmonographs, rose curves, superformula shells, strange attractors, pixel sorting and recursive triangles.
-  - Organic and lyrical: soak stains, drip webs, an ensō, ink blots, biomorphic cells, a lava lamp, terrazzo, agate, wood grain, marbling, paper-cut waves, venation, river deltas and liquid bands.
-  - World patterns: painted walls, woven strips, dot tracks, housetop and strip quilts, mudcloth, shibori, ikat, glazed tiles, star mosaics, wave scales, kilim steps, step frets, sashiko, tartan and herringbone.
-  - Graphic: atomic starbursts, boomerangs, psychedelic rings, groovy sunsets, supergraphics, risograph misprints, glitch slices, a synthwave grid, chrome blobs, torn collage, neon tubes, isometric blocks and brutalist blocks.
-  - Colour field: zip fields, poured veils, spray gradients, black strokes, push and pull, a colour wheel, an aperture of light, soft horizons, splatter, drip curtains and layered washes.
-  - Illusions: a bulging checker, a café wall, implied shapes, a twisted-cord spiral, a scintillating grid, ambiguous cubes, tunnels, bending lines, moiré, a checker sphere, a wire torus and globe, roto-reliefs and warped grids.
-  - Kinetic and light: vibrating wires, colour slats, induction bands, chromatic interference, a two-way picture, a light modulator, string constructions, metal and studded reliefs, stretched bulges, a wire net, light ripples, turning planes, a glowing disc, strobe rods, louvres, a lens grid, lenticular ribs and perforated plates.
-  - Concrete and constructivist: serial columns, colour rows, proportional blocks, an even field, spatial planes, ruler-and-compass lines, space-force wedges, a dynamic city, a colour star, articulated planes, light threads, a universal grid, colour rhythms, De Stijl glass and woven blocks.
-  - Systems and early computer art: lines in four directions, arcs, isometric washes, gaussian zigzags, plus-and-minus fields, Markov paintings, symbol mosaics, permutation dots, lines from the digits of pi, a serial project, a four-colour map, XOR patterns, Langton's ant, sandpiles, aggregation, punched cards and teletext blocks.
-  - Spirit, craft and decoration: primordial petals, altarpieces, duality discs, simultaneous fabrics, concentric dabs, a pendulum web, a luminous peak, wrapped bundles, polyphony, ornament samplers, a collage fan, folded paper cuts, painted panels, rounded hills, looped wire and boxed assemblages.
-  - Simulation and growth: Turing-style spots and labyrinths, differential growth, L-system bushes, branching veins, relaxed cells, metaballs, tile constraints, flocking and slime trails, a hexagonal snowflake, lichen, stipples, island maps, mud cracks, geodesic spheres, nail and thread, soft unions, orbits and warped bands.
-  - Global modernisms: a bindu, bulbs and wires, stone and glass, pencil ridges, fading points, a dot cosmos, mirror mosaics, charm grids, a bottle-cap tapestry, fractured jewels, faint vectors, an ink storm, a paper moon, infinity nets, carnival layers, emblem totems and draped colour.
-- **Geometry:** Truchet tiles, Voronoi stained glass, spirographs, Lissajous curves, moire circles, a Sierpinski triangle, mandalas, arches, rings, stars, isometric cubes, triangle grids and gems, plus Penrose tilings, honeycombs, a golden spiral, tangrams, Islamic star tilings, guilloche rosettes, phyllotaxis, quilts, kaleidoscopes, chevrons, halftone dots and an impossible triangle, plus the Cairo tiling, snub and kagome tilings, pinwheel, chair and sphinx substitutions, an eight-fold quasi-tiling, Robinson triangles, tumbling blocks, interlocking tiles, Wang tiles, a spiral tiling, domino and lozenge tilings, an Apollonian gasket, Ford circles, Koch snowflakes, a Pythagoras tree, space-filling curves, epicycles, Chladni figures, times-table circles, Maurer roses, a butterfly curve, a hyperbolic disc, Julia and Newton fractals, a torus knot, Platonic solids and Pascal's triangle.
-- **Patterns:** ornament and textile patterns from around the world: girih tiles, stars and crosses, zellige stars, muqarnas, sunburst medallions, rosettes and lattice screens; tortoise shells, arrow feathers, offset checks, wooden lattices, ruyi clouds, rangoli, block prints, tie-dye dots, batik and brocade; stamped cloths, resist-dyed indigo, wax prints, strip patchwork, star and log-cabin quilts, houndstooth, argyle, paisley, knitted bands, cables, painted eggs, azulejo and cement tiles; knotwork, meanders, mouldings, cut-stone floors, rose windows, damask, Art Deco setbacks, parquetry, compass roses and invented heraldic fields. The world patterns from the Abstract category appear here too.
-- **Food:** fruit bowls, watermelon, sushi, pizza, ice cream, cupcakes, citrus slices, pineapples, layered cakes and breakfast plates.
-- **Anime & Cartoons:** original characters and scenes in anime and cartoon styles.
-  - Anime: spiky-haired heroes, magical girls, students, ninjas, swordsmen, mecha pilots and giant robots, fox spirits, oni, idols, an old master, a dark lord, a round mascot and a monster attack, plus big-eyed faces and expression sheets.
-  - Anime scenes: school gates under blossoms, ramen stalls, rooftops at sunset, level crossings, shrine gates, neon alleys, festivals, floating islands, hot springs and a warm room, and manga pages with speed lines and screentone.
-  - Cartoons, drawn with ink outlines: rubber-hose characters, lanky cats, mice, caped kids, ghosts, aliens, dinosaurs, witches, pirates, a monster under the bed, grumpy clouds and a sun in sunglasses.
-  - Cartoon scenes: chases, falling anvils, cliff edges, hills with faces, crooked houses, comic bursts, bouncing balls and a retro TV.
+## Animated Explorer artwork
 
-  Hair, expression, pose and colors change with every seed. Every character is an original design, never a copy of an existing one.
+The **Artify** view in the Explorer starts with a geometric vase and picks up your editor's light or dark palette.
 
-Several of the geometric forms come from classic generative-art techniques: Truchet tiling, Voronoi partitions, hypotrochoid spirographs, Lissajous figures, recursive subdivision and branching rules.
+- **Reform** sends the shards flying into a new design.
+- **Replay** runs the animation again for the current design.
+- **Play** opens the interactive panel.
+- Set `artify.explorerShapes` to a favorite category, `mine` for your Studio creations, or `all` to mix them.
 
-## More
+<img src="https://raw.githubusercontent.com/murtaza335/artify/main/images/explorer-reform.png" alt="Artify in the Explorer with a geometric poster and Reform, Replay, and Play controls" width="370">
 
-- **Palette panel:** a Palette tab next to Terminal shows poured paint and the active swatches.
-- **Gallery:** run **Artify: Open Gallery** to browse five art movements, shuffle each composition and apply a matching theme. Tile Night and Bauhaus Day can be applied; the others are artwork only for now.
+The **Palette** panel shows the active swatches. Run **Artify: Open Gallery** to explore five art movements, shuffle their compositions, and apply either Artify theme.
 
-## Commands and settings
+## Art-inspired themes
 
-| Command | What it does |
-| --- | --- |
-| **Artify: Play** | Opens Artify Play |
-| **Artify: Reform** | Builds a new design in the Explorer view |
-| **Artify: Replay Animation** | Plays the fly-in again for the current design |
-| **Artify: Start New Round** | Resets the deck so every shape can come up again |
-| **Artify: Open Gallery** | Opens the movement gallery |
+Use **Preferences: Color Theme** to switch between two palettes.
 
-| Setting | Default | What it does |
+**Artify Tile Night** pairs a maroon-ink editor with a deep teal sidebar and ochre accents.
+
+![JavaScript in VS Code with the Artify Tile Night theme](https://raw.githubusercontent.com/murtaza335/artify/main/images/theme-tile-night.png)
+
+**Artify Bauhaus Day** pairs a warm white editor with a sky-blue sidebar and navy accents.
+
+![The same JavaScript in VS Code with the Artify Bauhaus Day theme](https://raw.githubusercontent.com/murtaza335/artify/main/images/theme-bauhaus-day.png)
+
+Both themes enable semantic highlighting. The project's contrast checks verify a 4.5:1 minimum for the tested syntax and interface color pairs.
+
+## Save and export
+
+- **Reform and Puzzle** can save designs to your personal collection. Reopen a saved design in Reform to export it as **SVG**.
+- **Splash** can save and reopen paintings and export the canvas as **PNG**.
+- **Studio** can reopen editable designs and export them as **SVG**. Saved Studio designs can reappear in Play and the Explorer, and their colors follow the active light or dark palette.
+
+Saved artwork stays in local extension storage across workspaces. The shared artwork deck remembers its progress between sessions. Run **Artify: Start New Round** for a fresh shuffle.
+
+## Installation
+
+| Editor | Install | Extension ID |
 | --- | --- | --- |
-| `artify.explorerShapes` | `all` | Which category the Explorer's Reform button draws from: `all`, `mine`, `faces`, `animals`, `nature`, `space`, `scenery`, `weather`, `objects`, `art`, `abstract`, `geometric`, `patterns`, `food` or `anime` (Anime & Cartoons) |
-| `artify.showStatusBarButton` | `true` | Shows the Artify Play button in the status bar |
+| VS Code | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=murtazabaig.artify) | `murtazabaig.artify` |
+| VSCodium | [Open VSX](https://open-vsx.org/extension/artify/artify) | `artify.artify` |
 
-## Privacy and safety
+Open the **Extensions** panel with **Ctrl+Shift+X** on Windows and Linux or **Cmd+Shift+X** on macOS. Search for the ID for your editor and select **Install**.
 
-The art is drawn in webviews with a strict content security policy. The Explorer and Palette views run no scripts, and the Gallery and Play pages run only their own bundled script. Artify makes no network requests and doesn't modify VS Code's own files, so VS Code won't warn that your installation is corrupt.
+In Cursor or Windsurf, look for `artify.artify` in your editor's Extensions panel if it uses an Open VSX catalog.
 
-Artify cannot tell when an agent is busy, so Play is a button you press, not something that opens on its own.
-
-Artify doesn't ship an icon theme or product icon theme. All icons are the VS Code defaults.
-
-## Develop
-
-The theme JSON in `themes/` is generated from one palette file, so both themes stay in step.
+From the command line, use the command for your editor.
 
 ```sh
-npm test    # rebuild themes, check contrast, check every shape, check the deck
+code --install-extension murtazabaig.artify
+codium --install-extension artify.artify
 ```
 
-Edit `scripts/palettes.js` or a form in `src/shapes/`, run `npm test`, then press `F5` to open an Extension Development Host. `node scripts/contact-sheet.js [formId ...]` writes an HTML grid of shapes across seeds and both themes for review by eye.
+## Quick start
 
-To release, bump `version` in `package.json`, then:
+1. Install Artify.
+2. Open the Command Palette with **Ctrl+Shift+P** on Windows and Linux or **Cmd+Shift+P** on macOS.
+3. Run **Artify: Play** and choose a mode.
 
-```sh
-npx @vscode/vsce package
-npx ovsx publish artify-<version>.vsix -p <token>
-```
+Use the **Artify Play** status bar shortcut on your next break. To hide it, turn off `artify.showStatusBarButton`.
 
-Source and issues: [github.com/murtaza335/artify](https://github.com/murtaza335/artify)
+## Privacy and offline use
 
-## License
+Artify generates artwork locally and works offline after installation. Its webviews use a restrictive content security policy, and Artify makes no network requests. Saved work stays on your device. Artify uses your editor's existing file and product icons.
 
-MIT
+## Development
+
+Run `npm test` to rebuild the themes and check contrast, artwork, and deck behavior. Edit `scripts/palettes.js` for theme changes or `src/shapes/` for artwork, then press **F5** to open an Extension Development Host. Run `node scripts/contact-sheet.js [formId ...]` to preview forms across seeds and both palettes.
+
+For a release, bump the version, package with `npx @vscode/vsce package`, and use the matching publisher for each registry. The Marketplace package uses `murtazabaig`. Build the Open VSX package with `artify` as the publisher in a packaging copy, then publish that VSIX with `npx ovsx publish <open-vsx-package>.vsix -p <token>`.
+
+[Changelog](https://github.com/murtaza335/artify/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/murtaza335/artify/issues) · [MIT license](https://github.com/murtaza335/artify/blob/main/LICENSE)
