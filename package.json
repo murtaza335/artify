@@ -1,8 +1,8 @@
 {
   "name": "artify",
   "displayName": "Artify – Art, Games & Themes for VS Code",
-  "description": "Turn AI waiting time into creative time. Generate art, solve puzzles, splash paint, and build designs in VS Code with two art-inspired themes.",
-  "version": "0.13.1",
+  "description": "Turn AI waiting time into creative time. Generate art, solve puzzles, splash paint, and build designs in VS Code with five art-inspired themes, including a high-contrast one.",
+  "version": "0.14.0",
   "publisher": "murtazabaig",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -37,6 +37,7 @@
     "theme",
     "light theme",
     "dark theme",
+    "high contrast",
     "animation",
     "mini games",
     "bauhaus",
@@ -57,6 +58,21 @@
         "label": "Artify Bauhaus Day",
         "uiTheme": "vs",
         "path": "./themes/artify-bauhaus-day-color-theme.json"
+      },
+      {
+        "label": "Artify Ink & Linen",
+        "uiTheme": "vs-dark",
+        "path": "./themes/artify-ink-and-linen-color-theme.json"
+      },
+      {
+        "label": "Artify Ultramarine Night",
+        "uiTheme": "vs-dark",
+        "path": "./themes/artify-ultramarine-night-color-theme.json"
+      },
+      {
+        "label": "Artify Carbon Contrast",
+        "uiTheme": "hc-black",
+        "path": "./themes/artify-carbon-contrast-color-theme.json"
       }
     ],
     "commands": [

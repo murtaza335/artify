@@ -64,11 +64,11 @@ The **Artify** view in the Explorer starts with a geometric vase and picks up yo
 
 <img src="https://raw.githubusercontent.com/murtaza335/artify/main/images/explorer-reform.png" alt="Artify in the Explorer with a geometric poster and Reform, Replay, and Play controls" width="370">
 
-The **Palette** panel shows the active swatches. Run **Artify: Open Gallery** to explore five art movements, shuffle their compositions, and apply either Artify theme.
+The **Palette** panel shows the active swatches. Run **Artify: Open Gallery** to explore five art movements, shuffle their compositions, and apply Tile Night or Bauhaus Day. The other themes are in **Preferences: Color Theme**.
 
 ## Art-inspired themes
 
-Use **Preferences: Color Theme** to switch between two palettes.
+Artify ships five color themes. Use **Preferences: Color Theme** and search for Artify to switch between them.
 
 **Artify Tile Night** pairs a maroon-ink editor with a deep teal sidebar and ochre accents.
 
@@ -78,7 +78,13 @@ Use **Preferences: Color Theme** to switch between two palettes.
 
 ![The same JavaScript in VS Code with the Artify Bauhaus Day theme](https://raw.githubusercontent.com/murtaza335/artify/main/images/theme-bauhaus-day.png)
 
-Both themes enable semantic highlighting. The project's contrast checks verify a 4.5:1 minimum for the tested syntax and interface color pairs.
+**Artify Ink & Linen** is a restrained everyday dark theme: graphite surfaces, warm paper text, and brass kept for small details such as the focus ring, the active tab edge and numbers.
+
+**Artify Ultramarine Night** layers deep navy surfaces under cobalt, mint and lavender syntax. Selected text gets a blue wash and search results an amber outline, so the two are easy to tell apart.
+
+**Artify Carbon Contrast** is a high-contrast dark theme for strong text contrast and explicit keyboard focus: neutral pane borders, cyan for active elements, yellow for focus, and separate outlines for the cursor, matching brackets and search results.
+
+All five themes enable semantic highlighting. Artify's own artwork uses its dark palette in every dark and high-contrast dark theme, and its light palette in light themes. The project's contrast checks verify a 4.5:1 minimum for the tested syntax and interface color pairs in every theme. For the three newer themes, default editor text is checked at 7:1. Carbon Contrast also checks syntax and comments at 7:1, and borders, focus indicators and the cursor at 3:1.
 
 ## Save and export
 

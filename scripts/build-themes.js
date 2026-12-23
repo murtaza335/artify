@@ -3,17 +3,19 @@
 
 const fs = require('fs');
 const path = require('path');
-const { dark, light } = require('./palettes');
+const { palettes } = require('./palettes');
 
 const OUT_DIR = path.join(__dirname, '..', 'themes');
 
 function colors(p) {
+  const strong = p.strongFg ?? (p.type === 'dark' ? '#FFFFFF' : p.fg);
   const scroll = (alpha) => p.scrollbar + alpha;
   // Optional palette keys; each falls back to the shared default when a palette omits it
   const focus = p.focus ?? p.accent;
   const marker = p.marker ?? p.accent;
   const badge = p.badge ?? { bg: p.accent, fg: p.onAccent };
   const pickRow = p.pickRow ?? { bg: p.activeRow, fg: p.activeRowFg };
+  const button = p.button ?? { bg: p.accent, fg: p.onAccent, hover: p.accentHover };
   const guide = p.guide ?? p.line + (p.type === 'dark' ? '' : '55');
   return {
     // Base
@@ -31,9 +33,9 @@ function colors(p) {
     'progressBar.background': p.accent,
 
     // Buttons, badges, inputs, dropdowns
-    'button.background': p.accent,
-    'button.foreground': p.onAccent,
-    'button.hoverBackground': p.accentHover,
+    'button.background': button.bg,
+    'button.foreground': button.fg,
+    'button.hoverBackground': button.hover,
     'button.secondaryBackground': p.secondaryButton,
     'button.secondaryForeground': p.secondaryButtonFg ?? (p.type === 'dark' ? p.fg : '#FFFFFF'),
     'badge.background': badge.bg,
@@ -102,7 +104,7 @@ function colors(p) {
     'editorGroupHeader.tabsBackground': p.tabBarBg,
     'editorGroupHeader.tabsBorder': p.line,
     'tab.activeBackground': p.bg,
-    'tab.activeForeground': p.type === 'dark' ? '#FFFFFF' : p.fg,
+    'tab.activeForeground': strong,
     'tab.activeBorderTop': marker,
     'tab.inactiveBackground': p.tabBarBg,
     'tab.inactiveForeground': p.tabInactiveFg,
@@ -114,7 +116,7 @@ function colors(p) {
     'tab.inactiveModifiedBorder': marker,
     'breadcrumb.foreground': p.fgMuted,
     'breadcrumb.focusForeground': p.fg,
-    'breadcrumb.activeSelectionForeground': p.type === 'dark' ? '#FFFFFF' : p.fg,
+    'breadcrumb.activeSelectionForeground': strong,
     'breadcrumbPicker.background': p.widget,
 
     // Editor
@@ -204,12 +206,12 @@ function colors(p) {
     // Panel and terminal
     'panel.background': p.panel,
     'panel.border': p.line,
-    'panelTitle.activeForeground': p.type === 'dark' ? '#FFFFFF' : p.fg,
+    'panelTitle.activeForeground': strong,
     'panelTitle.inactiveForeground': p.fgMuted,
     'panelTitle.activeBorder': marker,
     'panelSectionHeader.background': p.panel,
     'terminal.background': p.panel,
-    'terminal.foreground': p.type === 'dark' ? '#E6DDD0' : p.fg,
+    'terminal.foreground': p.terminalFg ?? (p.type === 'dark' ? '#E6DDD0' : p.fg),
     'terminal.selectionBackground': p.selection,
     'terminalCursor.foreground': marker,
     'terminal.ansiBlack': p.ansi.black,
@@ -237,7 +239,7 @@ function colors(p) {
     'statusBar.noFolderForeground': p.prominent.fg,
     'statusBar.debuggingBackground': p.debugging.bg,
     'statusBar.debuggingForeground': p.debugging.fg,
-    'statusBarItem.hoverBackground': '#00000026',
+    'statusBarItem.hoverBackground': p.statusHover ?? '#00000026',
     'statusBarItem.remoteBackground': p.remote.bg,
     'statusBarItem.remoteForeground': p.remote.fg,
     'statusBarItem.prominentBackground': p.prominent.bg,
@@ -255,11 +257,14 @@ function colors(p) {
     'gitDecoration.ignoredResourceForeground': p.git.ignored,
 
     // Extensions and debugging
-    'extensionButton.prominentBackground': p.accent,
-    'extensionButton.prominentForeground': p.onAccent,
-    'extensionButton.prominentHoverBackground': p.accentHover,
+    'extensionButton.prominentBackground': button.bg,
+    'extensionButton.prominentForeground': button.fg,
+    'extensionButton.prominentHoverBackground': button.hover,
     'debugToolBar.background': p.widget,
     'debugToolBar.border': p.widgetLine,
+
+    // High-contrast identity: shared contrast borders (only palettes that define them)
+    ...(p.contrastBorder ? { contrastBorder: p.contrastBorder, contrastActiveBorder: p.contrastActiveBorder ?? focus } : {}),
 
     // Palette-specific extras that have no shared default
     ...p.extra
@@ -339,9 +344,13 @@ function build(p) {
   };
 }
 
-fs.mkdirSync(OUT_DIR, { recursive: true });
-for (const p of [dark, light]) {
-  const file = path.join(OUT_DIR, p.file);
-  fs.writeFileSync(file, JSON.stringify(build(p), null, 2) + '\n');
-  console.log('wrote', path.relative(process.cwd(), file));
+module.exports = { build };
+
+if (require.main === module) {
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  for (const p of palettes) {
+    const file = path.join(OUT_DIR, p.file);
+    fs.writeFileSync(file, JSON.stringify(build(p), null, 2) + '\n');
+    console.log('wrote', path.relative(process.cwd(), file));
+  }
 }

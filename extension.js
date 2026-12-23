@@ -1,7 +1,7 @@
 'use strict';
 
 const vscode = require('vscode');
-const { ArtViewProvider } = require('./src/views');
+const { ArtViewProvider, themeKind } = require('./src/views');
 const { Gallery } = require('./src/gallery');
 const { PlayPanel } = require('./src/play');
 const { Store } = require('./src/store');
@@ -12,6 +12,7 @@ function activate(context) {
   const deck = new Deck(context.globalState);
   const vase = new ArtViewProvider('vase', store, context.globalState, deck);
   const palette = new ArtViewProvider('palette');
+  let artKind = themeKind();
 
 
   context.subscriptions.push(
@@ -25,8 +26,12 @@ function activate(context) {
       vscode.window.showInformationMessage('Artify: every shape and design counts as unseen again.');
     }),
     vscode.commands.registerCommand('artify.play', () => PlayPanel.show(context, store, deck)),
-    // The artwork has a light and a dark variant, so redraw when the theme kind changes.
+    // The artwork has a light and a dark variant, so redraw when that variant changes. Moving
+    // between dark themes (or previewing one in the picker) leaves the art and any work in Play alone.
     vscode.window.onDidChangeActiveColorTheme(() => {
+      const kind = themeKind();
+      if (kind === artKind) return;
+      artKind = kind;
       vase.render();
       palette.render();
       PlayPanel.refresh();

@@ -1,5 +1,15 @@
 # Change Log
 
+## 0.14.0
+
+- Three new color themes, bringing the set to five. Find them with **Preferences: Color Theme** and a search for Artify.
+  - **Artify Ink & Linen**: a restrained dark theme with graphite surfaces, warm paper text and brass details.
+  - **Artify Ultramarine Night**: deep navy surfaces with cobalt, mint and lavender syntax, a blue selection wash and amber search outlines.
+  - **Artify Carbon Contrast**: a high-contrast dark theme with neutral pane borders, cyan active elements, yellow keyboard focus, and distinct outlines for the cursor, matching brackets and search results.
+- All five themes enable semantic highlighting. Tile Night and Bauhaus Day are unchanged.
+- Switching between dark themes, or previewing one in the picker, no longer redraws Artify's artwork or deals a new Play puzzle. Artwork is only redrawn when the theme changes between light and dark.
+- `npm run check:contrast` now also validates every palette and the manifest, composites translucent selection, search, current-line and diff fills before measuring text, and holds the new themes to stricter targets.
+
 ## 0.13.0
 
 - New **Patterns** category, in Play and in `artify.explorerShapes`: ornament and textile patterns from around the world, in four families. Islamic and Persian geometry (girih tiles, polygon-in-contact stars, zellige, muqarnas, rosettes, strapwork and lattice screens), patterns of East and South Asia, textiles of Africa, the Americas and Europe, and ornament through the ages. The world patterns from Abstract appear here too.
